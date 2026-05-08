@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>她职场 - AI 职场性别平等赋能工具</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 - 毛玻璃效果 -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo">她</span>
+            <span class="brand-text">她职场</span>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#home" class="nav-link active">首页</a></li>
+            <li><a href="#jd-checker" class="nav-link">JD应对</a></li>
+            <li><a href="#resume" class="nav-link">简历优化</a></li>
+            <li><a href="#scenarios" class="nav-link">场景应对</a></li>
+        </ul>
+        <div class="nav-right">
+            <button class="settings-btn" id="settings-btn" title="API 设置">⚙️</button>
+        </div>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- API Key 配置弹窗 -->
+    <div class="modal-overlay" id="settings-modal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>AI 设置</h3>
+                <button class="modal-close" id="modal-close-btn">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-section">
+                    <h4>DeepSeek API 配置</h4>
+                    <p class="setting-desc">
+                        接入 DeepSeek 大模型，获得更智能的分析结果。<br>
+                        API Key 仅保存在你的浏览器本地，不会上传到任何服务器。
+                    </p>
+                    <div class="api-key-input-group">
+                        <input 
+                            type="password" 
+                            id="api-key-input" 
+                            placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxx"
+                            autocomplete="off"
+                        >
+                        <button class="btn btn-secondary btn-sm" id="toggle-key-visibility">显示</button>
+                    </div>
+                    <div class="setting-actions">
+                        <button class="btn btn-primary" id="save-api-key-btn">保存并测试连接</button>
+                        <button class="btn btn-ghost" id="clear-api-key-btn">清除 Key</button>
+                    </div>
+                    <div class="connection-status" id="connection-status" style="display: none;"></div>
+                </div>
+                <div class="setting-section">
+                    <h4>模式说明</h4>
+                    <div class="mode-comparison">
+                        <div class="mode-card">
+                            <span class="mode-icon">📋</span>
+                            <h5>规则模式</h5>
+                            <p>使用预设词库和模板进行匹配分析，无需网络，速度快</p>
+                        </div>
+                        <div class="mode-card">
+                            <span class="mode-icon">🤖</span>
+                            <h5>AI 模式</h5>
+                            <p>调用 DeepSeek 大模型进行智能分析，结果更精准、更灵活</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="setting-section">
+                    <h4>获取 API Key</h4>
+                    <p class="setting-desc">
+                        1. 访问 <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">DeepSeek 开放平台</a> 注册账号<br>
+                        2. 创建 API Key<br>
+                        3. 新用户注册通常赠送一定额度，后续按量付费
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 首页 Hero 区域 -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">AI 职场性别平等赋能工具</div>
+            <h1 class="hero-title">
+                用 AI 打破职场偏见<br>
+                <span class="gradient-text">赋能每一位职场女性</span>
+            </h1>
+            <p class="hero-subtitle">
+                分析招聘JD中的偏见用语 · 优化简历突破歧视 · 应对职场不公场景
+            </p>
+            <div class="hero-stats">
+                <div class="stat-item" data-tooltip="数据来源：智联招聘《2025职场性别平等调研》">
+                    <span class="stat-number">82%</span>
+                    <span class="stat-label">职场女性曾被安排额外杂活</span>
+                </div>
+                <div class="stat-item" data-tooltip="数据来源：智联招聘《2024中国女性职场现状调查报告》">
+                    <span class="stat-number">54%</span>
+                    <span class="stat-label">遭遇过性别歧视</span>
+                </div>
+                <div class="stat-item" data-tooltip="数据来源：智联招聘《2026中国女性职场现状调查报告》">
+                    <span class="stat-number">12.6%</span>
+                    <span class="stat-label">因性别被卡晋升</span>
+                </div>
+            </div>
+            <div class="hero-cta">
+                <a href="#jd-checker" class="btn btn-primary">分析 JD 偏见</a>
+                <a href="#features" class="btn btn-secondary">了解功能</a>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- 功能特性 -->
+    <section id="features" class="features">
+        <div class="section-header">
+            <span class="section-tag">核心功能</span>
+            <h2>三大模块，全方位赋能</h2>
+            <p>基于 AI 技术，为职场女性提供实用的工具和资源</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card" onclick="location.href='#jd-checker'">
+                <div class="feature-icon">🔍</div>
+                <h3>JD 职场偏见应对</h3>
+                <p>分析招聘JD中的偏见用语，为求职者提供应对策略和面试话术</p>
+                <span class="feature-link">立即体验 →</span>
+            </div>
+            <div class="feature-card" onclick="location.href='#resume'">
+                <div class="feature-icon">📝</div>
+                <h3>简历优化助手</h3>
+                <p>去除可能引发偏见的个人信息，针对婚育空窗期等痛点提供专业话术建议</p>
+                <span class="feature-link">立即体验 →</span>
+            </div>
+            <div class="feature-card" onclick="location.href='#scenarios'">
+                <div class="feature-icon">💡</div>
+                <h3>偏见场景应对库</h3>
+                <p>面试被问婚育、被安排杂活、晋升被忽略...获取专业应对策略</p>
+                <span class="feature-link">立即体验 →</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- JD 职场偏见应对工具 -->
+    <section id="jd-checker" class="tool-section">
+        <div class="tool-header">
+            <span class="tool-tag">模块一</span>
+            <h2>JD 职场偏见应对工具</h2>
+            <p>分析招聘JD中的偏见用语和隐性要求，为求职者提供应对策略</p>
+        </div>
+        <div class="tool-container">
+            <div class="input-area">
+                <label for="jd-input">粘贴职位描述（JD）</label>
+                <textarea 
+                    id="jd-input" 
+                    placeholder="请将职位描述粘贴到这里...
+
+示例：
+我们正在招聘一名软件工程师，要求：
+- 3年以上开发经验
+- 能承受高强度工作压力
+- 有狼性精神，追求卓越
+- 形象气质佳
+- 年龄35岁以下
+- 能适应频繁加班"
+                    rows="12"
+                ></textarea>
+                <div class="input-actions">
+                    <button id="jd-analyze-btn" class="btn btn-primary">
+                        <span class="btn-icon">🔍</span>
+                        开始分析
+                    </button>
+                    <button id="jd-clear-btn" class="btn btn-secondary">清空</button>
+                    <button id="jd-sample-btn" class="btn btn-ghost">加载示例</button>
+                </div>
+            </div>
+            <div class="result-area" id="jd-result" style="display: none;">
+                <div class="score-card">
+                    <div class="score-circle" id="inclusivity-score">
+                        <span class="score-number">--</span>
+                        <span class="score-label">友好度</span>
+                    </div>
+                    <div class="score-interpretation" id="score-interpretation">
+                        点击"开始分析"查看结果
+                    </div>
+                </div>
+                <div class="analysis-details">
+                    <h4>检测结果</h4>
+                    <div id="bias-findings"></div>
+                </div>
+                <div class="suggestions-area">
+                    <h4>求职者应对策略</h4>
+                    <div id="rewrite-suggestions"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 简历优化助手 -->
+    <section id="resume" class="tool-section alt-bg">
+        <div class="tool-header">
+            <span class="tool-tag">模块二</span>
+            <h2>简历性别脱敏优化助手</h2>
+            <p>优化简历表达，减少隐性偏见影响，突出专业能力</p>
+        </div>
+        <div class="tool-container">
+            <div class="resume-tabs">
+                <button class="tab-btn active" data-tab="resume-check">简历检测</button>
+                <button class="tab-btn" data-tab="gap-explainer">空窗期解释</button>
+                <button class="tab-btn" data-tab="achievement">成就表达</button>
+            </div>
+            
+            <!-- 简历检测 -->
+            <div id="resume-check" class="tab-content active">
+                <div class="input-area">
+                    <label for="resume-input">粘贴简历内容</label>
+                    <textarea 
+                        id="resume-input" 
+                        placeholder="请将简历内容粘贴到这里，AI 将帮你检测可能引发偏见的信息..."
+                        rows="10"
+                    ></textarea>
+                    <div class="input-actions">
+                        <button id="resume-analyze-btn" class="btn btn-primary">
+                            <span class="btn-icon">✨</span>
+                            分析优化
+                        </button>
+                        <button id="resume-clear-btn" class="btn btn-secondary">清空</button>
+                        <button id="resume-sample-btn" class="btn btn-ghost">加载示例</button>
+                    </div>
+                </div>
+                <div class="result-area" id="resume-result" style="display: none;">
+                    <div id="resume-suggestions"></div>
+                </div>
+            </div>
+
+            <!-- 空窗期解释 -->
+            <div id="gap-explainer" class="tab-content">
+                <div class="gap-options">
+                    <div class="gap-card" data-type="maternity">
+                        <span class="gap-icon">🤱</span>
+                        <h4>生育/育儿</h4>
+                        <p>产假、育儿假期间的职业中断</p>
+                    </div>
+                    <div class="gap-card" data-type="family">
+                        <span class="gap-icon">🏠</span>
+                        <h4>家庭照顾</h4>
+                        <p>照顾家人、处理家庭事务</p>
+                    </div>
+                    <div class="gap-card" data-type="health">
+                        <span class="gap-icon">💪</span>
+                        <h4>健康/休养</h4>
+                        <p>身体调养、心理健康调整</p>
+                    </div>
+                    <div class="gap-card" data-type="learning">
+                        <span class="gap-icon">📚</span>
+                        <h4>学习提升</h4>
+                        <p>进修、考证、转行准备</p>
+                    </div>
+                </div>
+                <div id="gap-result" class="gap-result-area" style="display: none;">
+                    <h4>专业话术建议</h4>
+                    <div id="gap-suggestions"></div>
+                </div>
+            </div>
+
+            <!-- 成就表达 -->
+            <div id="achievement" class="tab-content">
+                <div class="input-area">
+                    <label>描述你的工作成就（弱化性别刻板印象）</label>
+                    <div class="achievement-inputs">
+                        <input type="text" id="achievement-desc" placeholder="例如：带领5人团队完成项目">
+                        <input type="text" id="achievement-result" placeholder="取得的成果，例如：提前2周交付，节省成本20%">
+                    </div>
+                    <div class="input-actions">
+                        <button id="achievement-generate-btn" class="btn btn-primary">
+                            <span class="btn-icon">🎯</span>
+                            生成专业表达
+                        </button>
+                        <button id="achievement-sample-btn" class="btn btn-ghost">加载示例</button>
+                    </div>
+                </div>
+                <div id="achievement-result-area" style="display: none;">
+                    <div id="achievement-suggestions"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 偏见场景应对库 -->
+    <section id="scenarios" class="tool-section">
+        <div class="tool-header">
+            <span class="tool-tag">模块三</span>
+            <h2>职场偏见场景应对库</h2>
+            <p>面对职场不公，获取专业、得体的应对策略</p>
+        </div>
+        <div class="tool-container">
+            <div class="scenarios-filter">
+                <button class="filter-btn active" data-category="all">全部场景</button>
+                <button class="filter-btn" data-category="interview">面试歧视</button>
+                <button class="filter-btn" data-category="workplace">职场日常</button>
+                <button class="filter-btn" data-category="promotion">晋升发展</button>
+                <button class="filter-btn" data-category="harassment">骚扰/越界</button>
+            </div>
+            <div class="scenarios-grid" id="scenarios-grid">
+                <!-- 场景卡片将通过 JS 动态生成 -->
+            </div>
+            <div id="scenario-detail" class="scenario-detail" style="display: none;">
+                <button class="back-btn" id="back-to-scenarios">← 返回场景列表</button>
+                <div id="scenario-content"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="logo">她</span>
+                <span>她职场</span>
+            </div>
+            <p class="footer-desc">
+                用 AI 技术推动职场性别平等<br>
+                为每一位职场女性赋能
+            </p>
+        </div>
+    </footer>
+
+    <!-- 脚本引用 -->
+    <script src="data/biasLexicon.js"></script>
+    <script src="data/scenarios.js"></script>
+    <script src="js/aiService.js"></script>
+    <script src="js/jdChecker.js"></script>
+    <script src="js/resumeOptimizer.js"></script>
+    <script src="js/scenarioHandler.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
